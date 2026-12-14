@@ -66,7 +66,7 @@ async function startRuntime(message: Extract<ExtensionMessage, {type:'OFFSCREEN_
   originalGain.gain.setTargetAtTime(settings.originalAudioVolume, audioContext.currentTime, 0.04);
   source.connect(originalGain).connect(audioContext.destination);
 
-  await audioContext.audioWorklet.addModule(browser.runtime.getURL('/audio/pcm-capture-worklet.js'));
+  await audioContext.audioWorklet.addModule(chrome.runtime.getURL('/audio/pcm-capture-worklet.js'));
   worklet = new AudioWorkletNode(audioContext, 'opendub-pcm-capture', {
     numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1],
   });
